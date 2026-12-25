@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { saveEnquiry } from "../../../lib/store.js";
 import { limited } from "../../../lib/guard.js";
-import { profile, services } from "../../../content/profile.js";
+import { profile } from "../../../content/profile.js";
 
 const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const fail = (error, status, fields) => Response.json({ error, fields }, { status });
@@ -18,7 +18,6 @@ export async function POST(req) {
     name: clean(body.name, 100),
     email: clean(body.email, 200),
     phone: clean(body.phone, 30),
-    service: clean(body.service, 100),
     date: clean(body.date, 20),
     city: clean(body.city, 100),
     message: clean(body.message, 3000),
@@ -27,8 +26,7 @@ export async function POST(req) {
   const fields = {};
   if (entry.name.length < 2) fields.name = "Enter your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry.email)) fields.email = "Enter a valid email address.";
-  if (entry.message.length < 10) fields.message = "Add a few words about the event (10 characters or more).";
-  if (entry.service && !["Something else", ...services.map((s) => s.title)].includes(entry.service)) fields.service = "Pick a service from the list.";
+  if (entry.message.length < 10) fields.message = "Add a few words about the role (10 characters or more).";
   if (Object.keys(fields).length) return fail("Check the highlighted fields.", 422, fields);
 
   Object.assign(entry, { id: randomUUID(), receivedAt: new Date().toISOString() });
@@ -55,7 +53,7 @@ async function notify(e) {
       to: process.env.MAIL_TO || profile.email,
       reply_to: e.email,
       subject: `New enquiry from ${e.name}`,
-      text: [`Name: ${e.name}`, `Email: ${e.email}`, `Phone: ${e.phone}`, `Service: ${e.service}`, `Date: ${e.date}`, `City: ${e.city}`, "", e.message].join("\n"),
+      text: [`Name: ${e.name}`, `Email: ${e.email}`, `Phone: ${e.phone}`, `Date: ${e.date}`, `City: ${e.city}`, "", e.message].join("\n"),
     }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}`);

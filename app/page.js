@@ -1,5 +1,5 @@
 import { Loader } from "../components/Motion.jsx";
-import { Hero, Intro, Work, Services, Process, About, Resume, Faq, Cta } from "../components/Sections.jsx";
+import { Hero, Intro, Work, Strengths, About, Resume, Faq, Cta } from "../components/Sections.jsx";
 
 export default function Home() {
   return (
@@ -8,8 +8,7 @@ export default function Home() {
       <Hero />
       <Intro />
       <Work />
-      <Services />
-      <Process />
+      <Strengths />
       <About />
       <Resume />
       <Faq />

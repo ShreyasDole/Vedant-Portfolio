@@ -2,7 +2,7 @@
 export const profile = {
   name: "Vedant Patil",
   first: "Vedant",
-  role: "Live event operations & production",
+  role: "Operations & coordination",
   location: "Kalyan, Mumbai",
   linkedin: "https://www.linkedin.com/in/vedant-patil-b8b638405",
   instagram: "https://www.instagram.com/vedantt_268",
@@ -10,11 +10,11 @@ export const profile = {
   phone: "+91 83569 21668",
   phoneHref: "tel:+918356921668",
   availability: "Available for work",
-  availabilityNote: "Event roles · Freelance",
+  availabilityNote: "Operations roles",
   photo: "/images/me-portrait.jpg",
   resume: "/Vedant-Patil-Resume.pdf",
   intro:
-    "I run the ground side of live events: setup, vendors, inventory, crew and whatever goes wrong at show time.",
+    "I keep plans, people and suppliers moving, and sort out problems as they come.",
 };
 
 export const stats = [
@@ -45,22 +45,22 @@ export const experience = [
     points: ["Managed merchandise operations at a large music festival", "Supervised the volunteer team and inventory flow", "Handled customers and sales"] },
 ];
 
-export const services = [
-  { id: "on-ground", title: "On-ground event operations", image: "/images/crowd.jpg",
-    summary: "Someone on the floor who keeps the day moving.",
-    items: ["Participant and crowd flow", "Volunteer coordination", "Stakeholder communication", "Live problem solving"] },
-  { id: "technical", title: "Technical production", image: "/images/lights.jpg",
-    summary: "Sound and lights planned, booked and running.",
-    items: ["Technical planning", "Sound and lighting coordination", "Backstage coordination", "Artist and crew communication"] },
-  { id: "logistics", title: "Vendors and logistics", image: "/images/stage.jpg",
-    summary: "The right things at the venue at the right time.",
-    items: ["Vendor handling", "Venue setup logistics", "Inventory flow", "Scheduling and documentation"] },
-  { id: "branding", title: "Branding and venue setup", image: "/images/stage.jpg",
-    summary: "Branding up and checked before doors open.",
-    items: ["Venue branding operations", "Workforce allocation", "Setup supervision", "On-time completion"] },
-  { id: "payments", title: "Merchandise and cashless desks", image: "/images/crowd.jpg",
-    summary: "Counters that sell and payments that go through.",
-    items: ["Merchandise operations", "Cashless payment operations", "Stock tracking", "Customer handling"] },
+export const strengths = [
+  { id: "planning", title: "Planning and operations",
+    summary: "Turning a goal into a schedule people can follow.",
+    items: ["Production planning workflows", "Scheduling", "Process coordination", "Documentation"] },
+  { id: "communication", title: "Communication",
+    summary: "Clear updates to the people who need them.",
+    items: ["Stakeholder communication", "Clear briefing", "Cross-team coordination", "Customer service"] },
+  { id: "suppliers", title: "Supplier and partner management",
+    summary: "Working relationships that deliver what was agreed.",
+    items: ["Vendor coordination", "Commercial discussions", "Partner relationships", "Delivery follow-up"] },
+  { id: "leadership", title: "Team leadership",
+    summary: "Giving people clear ownership and backing them up.",
+    items: ["Leading teams", "Task allocation", "Supervision", "Meeting deadlines"] },
+  { id: "problem-solving", title: "Problem solving",
+    summary: "Staying calm and finding a practical fix.",
+    items: ["Real-time issue resolution", "Working under pressure", "Prioritising", "Adapting to change"] },
 ];
 
 export const education = [
@@ -75,31 +75,24 @@ export const project = {
   points: ["Worked on production planning workflows in an academic-industry credit program", "Supported scheduling, coordination and operational planning", "Assisted with documentation and structured workflow execution"],
 };
 
-export const skills = ["Event Operations", "Team Leadership", "Logistics Management", "Vendor Coordination", "Communication", "Problem Solving"];
+export const skills = ["Operations", "Team Leadership", "Logistics Management", "Vendor Coordination", "Communication", "Problem Solving"];
 
 export const faqs = [
-  { q: "What kind of events have you worked on?", a: "Music festivals and concerts, a college festival, intercollegiate events and health and wellness events." },
-  { q: "Are you available for a single show day?", a: "Send the date and venue through the contact form and I will confirm whether I can do it." },
-  { q: "Can you lead a team?", a: "Yes. I headed the technical department for the Wilson College festival and supervised volunteer teams at other events." },
+  { q: "What kind of work are you looking for?", a: "Roles in operations, coordination, vendor management and logistics." },
+  { q: "Where have you done this before?", a: "At Ace Blend, AtomX Corporation and Wilson College, among others. The work page has the projects." },
+  { q: "Can you lead a team?", a: "Yes. I headed the technical department for the Wilson College festival and have supervised volunteer teams." },
   { q: "Where are you based?", a: "Kalyan, in the Mumbai region." },
 ];
 
-export const statement = ["An event is judged in the first ten minutes.", "I make sure they go well."];
+export const statement = ["Good operations mostly go unnoticed.", "I make sure they run well."];
 
 export const intro3 = [
-  { title: "What I do", text: "Setup, vendors, inventory, sound and lights, merchandise and cashless desks, and the crew who run them." },
-  { title: "Who it's for", text: "Event companies, festivals, brands and college committees who need someone reliable on the floor." },
-  { title: "What you get", text: "One person who turns up prepared, tells you early when something is off and stays until pack down." },
+  { title: "What I do", text: "Planning, vendor coordination, inventory, logistics, team leadership and solving problems as they come." },
+  { title: "Where it fits", text: "Teams that need someone dependable in operations, coordination and logistics." },
+  { title: "What you get", text: "Someone who turns up prepared, tells you early when something is off and finishes the job." },
 ];
 
-export const steps = [
-  { n: "01", when: "First call", title: "Brief", text: "The event, venue, date, headcount and what you need covered.", image: "/images/me-water.jpg" },
-  { n: "02", when: "Before the day", title: "Plan", text: "Run sheet, vendor list, inventory and who is responsible for what." },
-  { n: "03", when: "Load in", title: "Set up", text: "Venue, technical and branding checks before anyone arrives." },
-  { n: "04", when: "Show day", title: "Show & wrap", text: "On the floor with the crew, then pack down, stock count and notes.", image: "/images/me-crew.jpg" },
-];
-
-export const nav = [["Work", "/work"], ["About", "/about"], ["Services", "/services"], ["Contact", "/contact"]];
+export const nav = [["Work", "/work"], ["About", "/about"], ["Contact", "/contact"]];
 
 // "Selected work": one card per entry. Each opens /work/<slug> and lists its projects.
 const byId = (id) => experience.find((e) => e.id === id);
@@ -114,6 +107,8 @@ export const work = [
     slug: "ace-blend", logo: "/images/ace-blend-logo.png", kind: "Internship", title: "Ace Blend", role: "Events Coordination Intern", when: ace.when,
     summary: "End-to-end coordination of health and wellness events: venue setup, inventory, vendors and participants.",
     tags: ace.tags, stat: "24–26", statNote: "events coordinated", image: "/images/crowd.jpg", points: ace.points,
+    // Listed by name only, under the projects.
+    more: ["Pinq Polka × Run Nexis Run Club", "Bombay Running", "Zhor Running", "Rhythm and Flow", "Hyrox Gujarat", "Gym Girls Club", "Padel Park India", "Chakra, Raipur", "Roar Games, Mumbai", "Pickle For All", "Mousetrapped"],
     // Replace these with the real projects: name, meta, points and a photo from public/images.
     projects: [{
       name: "The Sanctum Circuit",
@@ -142,17 +137,164 @@ export const work = [
       ],
       points: ["Counter and product display setup", "Inventory flow", "Vendor and stakeholder communication", "Looking after people at the counter"],
       tags: ["In-store activation", "Product sampling", "Content shoot", "Wellness"],
-    }, ...[3, 4].map((n) => ({
-      name: `Project ${n}`, meta: "Name, date and venue to be added", points: ["What the event was and what you handled."],
-      image: ["/images/stage.jpg", "/images/lights.jpg", "/images/crowd.jpg"][n % 3],
-    }))],
+    }, {
+      name: "Surya Spiti Marathon",
+      meta: "Ace Blend × Fitizen India · Spiti Valley, Himachal Pradesh",
+      feature: true,
+      image: "/images/spiti-start.jpg",
+      alt: "Runners leaving the start arch of the Spiti Marathon 2024, an Indian Army initiative, with mountains behind",
+      lead: "A high-altitude marathon in Spiti Valley, organised by Fitizen India with the Indian Army, drawing pro runners from around the world and 6,000+ participants.",
+      story: [
+        "I was the sole point of collaboration with Fitizen India on this one, and handled it from start to finish.",
+        "That meant product logistics and the purpose behind the event, commercial discussions including those with monopoly brands, and then delivery: getting deliverables out and bringing back the footage, data and leads.",
+      ],
+      points: ["Product logistics", "Event concept and objective", "Commercials and brand negotiations", "Deliverables fulfilment", "Event footage, data and lead collection"],
+      tags: ["Marathon", "High altitude", "Brand partnership", "Indian Army initiative"],
+      gallery: [
+        { src: "/images/spiti-finishers.jpg", alt: "Runners with medals and Indian Army personnel on stage at the Surya Spiti Challenge", credit: "Photo: EVENTFAQS, 2025 edition" },
+        { src: "/images/spiti-awards.jpg", alt: "An Indian Army officer congratulating winners on the podium at the Spiti Marathon 2024", credit: "Photo: spitimarathon.com, 2024 edition" },
+      ],
+    }, {
+      name: "The Wellness Flow",
+      meta: "Ace Blend × YKBI Pilates × GetWetFit · JW Marriott Juhu",
+      feature: true,
+      image: "/images/flow-backdrop.jpg",
+      alt: "The Wellness Flow backdrop on a poolside deck at JW Marriott Juhu, with mats and rolled towels laid out",
+      lead: "Pilates and sound healing under the palms at JW Marriott Juhu.",
+      story: [
+        "We collaborated with YKBI Pilates and GetWetFit to bring a fitness Pilates and sound healing session to JW Marriott Juhu.",
+        "The deck became the studio: a clean backdrop, mats spaced out with rolled towels and drinks beside them, and guests working through the session with the sea behind the palms.",
+      ],
+      points: ["Collaboration with YKBI Pilates and GetWetFit", "Pilates and sound healing session at JW Marriott Juhu"],
+      tags: ["Pilates", "Sound healing", "Brand collaboration", "Wellness"],
+      gallery: [{ src: "/images/flow-session.jpg", alt: "Guests stretching with bands on mats during the Pilates session, palm trees behind" }],
+    }, {
+      name: "DJ Yoga & Lattes",
+      meta: "Ace Blend × Way Well · Jio World Plaza",
+      feature: true,
+      image: "/images/yoga-stage.jpg",
+      alt: "An instructor holding a pose on a raised stage in front of a red Jio World Plaza DJ Yoga and Lattes backdrop",
+      lead: "Yoga and Pilates to a DJ set, inside Jio World Plaza.",
+      story: [
+        "We worked with Way Well on a DJ yoga and Pilates session at Jio World Plaza.",
+        "A branded stage and DJ counter set the tone, and rows of green mats turned the marble floor and its lit stone walls into a studio.",
+      ],
+      points: ["Collaboration with Way Well", "DJ yoga and Pilates session at Jio World Plaza"],
+      tags: ["DJ yoga", "Pilates", "Brand collaboration", "Wellness"],
+      gallery: [{ src: "/images/yoga-session.jpg", alt: "Rows of guests seated in meditation on green mats at Jio World Plaza" }],
+    }],
   },
   {
     slug: "projects", kind: "Project experience", title: "Event projects", role: "Festivals, concerts, college shows and planning", when: "2024 – 2026",
     summary: "Lollapalooza, Rolling Loud India, Sunburn, the Wilson College festival and more.",
     tags: ["Festivals", "Concerts", "College events"], stat: "7", statNote: "projects", image: "/images/me-crew.jpg", points: [],
+    collage: ["/images/lolla-gate.jpg", "/images/rolling-stage.jpg", "/images/ole-stage.jpg", "/images/mello-stage.jpg", "/images/swara-show.jpg", "/images/imagica-castle.jpg"],
     projects: [
-      ...["lolla", "wilson", "rolling", "imagica", "swarathma", "sunburn"].map(fromRole),
+      {
+        ...fromRole("lolla"),
+        name: "Lollapalooza India",
+        feature: true,
+        image: "/images/lolla-gate.jpg",
+        alt: "The colourful Lollapalooza India entrance gate under a clear sky",
+        lead: "Keeping cashless payments running at one of India's biggest live music festivals.",
+        story: [
+          "I joined AtomX Corporation as an Operations Associate for Lollapalooza India in January 2026. My area was cashless payment operations, the system people rely on every time they buy something inside the grounds.",
+          "In a crowd that size a payment problem cannot wait. A stalled transaction quickly becomes a queue, so the job was to keep transactions flowing, deal with issues as they came up and stay coordinated with the wider operations team through the show.",
+          "It taught me to stay calm under pressure, explain things clearly to people who are in a hurry and fix problems while everything around me carried on.",
+        ],
+        tags: ["Cashless payments", "Operations", "Real-time problem solving", "High footfall"],
+        gallery: [
+          { video: "/videos/lolla-wheel.mp4", poster: "/videos/lolla-wheel-poster.jpg", alt: "A ferris wheel lit in changing patterns at night" },
+          { video: "/videos/lolla-stage.mp4", poster: "/videos/lolla-stage-poster.jpg", alt: "Lights and fire at the Perry's stage at night" },
+        ],
+      },
+      {
+        ...fromRole("rolling"),
+        feature: true,
+        lead: "Getting the venue branding up, checked and finished on time for Rolling Loud India.",
+        story: [
+          "I volunteered with District as an Event Branding Coordinator for Rolling Loud India in November 2025, working on the venue branding and setup.",
+          "Branding has a fixed deadline: it has to be in place before the gates open. My part was coordinating the setup, allocating the workforce across tasks and following the execution through until the work was complete.",
+          "It was practical training in planning people against time, keeping instructions clear on a large site and closing out every task on schedule.",
+        ],
+        tags: ["Venue branding", "Workforce allocation", "On-site setup", "On-time delivery"],
+        image: "/images/rolling-stage.jpg",
+        alt: "The Rolling Loud India stage at night with purple lights and columns of fire above the crowd",
+        gallery: [
+          { src: "/images/rolling-crew.jpg", alt: "Production crew in high-visibility vests going over a site plan", },
+          { src: "/images/rolling-plan.jpg", alt: "A hand pointing at the venue site plan with a pen" },
+        ],
+      },
+      {
+        ...fromRole("wilson"),
+        name: "Olé, Wilson College festival",
+        feature: true,
+        image: "/images/ole-stage.jpg",
+        alt: "The Olé Dobara stage with LED screens and lighting truss, seen from the balcony",
+        lead: "Heading the technical department for Olé, the Wilson College festival.",
+        story: [
+          "From November 2025 to January 2026 I was Head of the Technical Department at Wilson College, responsible for the technical planning and execution of the festival.",
+          "That covered sound and lighting, vendor coordination and logistics, along with supervising the student teams on the ground.",
+          "The role meant planning ahead, giving each person a clear job and dealing with problems quickly while the programme was running.",
+        ],
+        tags: ["Team leadership", "Technical planning", "Sound and lighting", "Vendor coordination"],
+        gallery: [
+          { src: "/images/ole-console.jpg", alt: "A sound mixing console with performers rehearsing on the stage behind it" },
+          { src: "/images/ole-lights.jpg", alt: "Blue lights on a truss with equipment cases during setup at night" },
+          { src: "/images/ole-crew.jpg", alt: "A crew member with a radio and earpiece beside a large LED screen" },
+          { src: "/images/ole-ring.jpg", alt: "A lit boxing ring with an audience in the college courtyard" },
+          { src: "/images/ole-install.jpg", alt: "A vintage car displayed behind large painted letters" },
+          { src: "/images/ole-team.jpg", alt: "The festival team posing under colourful drapes beside the Olé Dobara banner" },
+        ],
+      },
+      {
+        ...fromRole("swarathma"),
+        name: "Swarathma, Mumbai show",
+        feature: true,
+        image: "/images/swara-show.jpg",
+        alt: "Swarathma performing in front of their name in red lights, with the audience filming",
+        lead: "Backstage for the Mumbai show of Swarathma's India Tour.",
+        story: [
+          "In May 2024 I joined the Swarathma India Tour as an Event Intern for the Mumbai show.",
+          "I assisted with the live concert setup and backstage coordination, and supported communication between the artists and the crew during the show.",
+          "It was a close look at how a live performance depends on timing, clear messages and everyone knowing what happens next.",
+        ],
+        tags: ["Backstage", "Live concert setup", "Artist and crew communication"],
+        gallery: [{ src: "/images/swara-desk.jpg", alt: "The sound desk facing the stage, with a Swarathma India Tour 2024 screen" }],
+      },
+      {
+        ...fromRole("sunburn"),
+        name: "Sunburn × Marshmello",
+        feature: true,
+        image: "/images/mello-stage.jpg",
+        alt: "Marshmello waving the Indian flag on stage under white lights",
+        lead: "Running merchandise at the Sunburn Marshmello concert.",
+        story: [
+          "In March 2024 I worked as Merchandise Coordinator for Sunburn at the Marshmello concert, looking after merchandise operations at a large music festival.",
+          "The work ran from stock to sale: keeping track of inventory, supervising the volunteer team and handling customers at the counter.",
+          "It was early, direct experience of leading people, keeping stock in order and staying helpful with a queue waiting.",
+        ],
+        tags: ["Merchandise", "Inventory", "Volunteer supervision", "Sales"],
+        gallery: [{ src: "/images/mello-merch.jpg", alt: "Stacks of bagged Marshmello merchandise T-shirts ready for sale" }, { video: "/videos/mello-show.mp4", poster: "/videos/mello-show-poster.jpg", alt: "The concert ground and stage being set up in daylight" }],
+      },
+      {
+        ...fromRole("imagica"),
+        name: "Intercollegiate event, Imagicaa",
+        feature: true,
+        image: "/images/imagica-castle.jpg",
+        alt: "The lit castle at Imagicaa reflected in the water at dusk",
+        lead: "Keeping participants moving at an intercollegiate event at Imagicaa.",
+        story: [
+          "In November 2024 I volunteered with Imagicaaworld Entertainment on event coordination for an intercollegiate event.",
+          "I managed event execution and participant flow, and coordinated the volunteers so that operations stayed smooth.",
+          "With many colleges in one place, clear directions and quick communication between volunteers mattered most.",
+        ],
+        tags: ["Participant flow", "Volunteer coordination", "Event execution"],
+        gallery: [
+          { video: "/videos/imagica-night.mp4", poster: "/videos/imagica-night-poster.jpg", alt: "The crowd watching the Imagicaa stage with its lights and screens" },
+          { src: "/images/imagica-stage.jpg", alt: "A crowd silhouetted in front of a lit stage at night" },
+        ],
+      },
       { name: project.title, meta: project.org, points: project.points },
     ],
   },

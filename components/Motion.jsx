@@ -28,9 +28,9 @@ export function Header() {
   }, []);
   return (
     <header className={`bar ${home ? "over" : ""} ${!home || past ? "on" : ""}`}>
-      <Link href="/" className="bar-logo">Vedant</Link>
-      <nav aria-label="Main">{nav.map(([l, h]) => <Link key={h} href={h}>{l}</Link>)}</nav>
-      <Pill href="/contact" className="orange">Get in touch</Pill>
+      <Link href="/" className="bar-logo">Vedant Patil</Link>
+      <nav aria-label="Main">{nav.filter(([, h]) => h !== "/contact").map(([l, h]) => <Link key={h} href={h}>{l}</Link>)}</nav>
+      <Pill href="/contact" className="orange">Contact</Pill>
     </header>
   );
 }
@@ -80,25 +80,5 @@ export function Statement({ lines }) {
         <em key={l}>{line.split(" ").map((w, i) => <span key={i}>{w} </span>)}</em>
       ))}
     </h2>
-  );
-}
-
-// Service rows with a preview picture that follows the row being pointed at.
-export function ServiceList({ services }) {
-  const [on, setOn] = useState(0);
-  return (
-    <div className="svc">
-      <ul>
-        {services.map((s, i) => (
-          <li key={s.id} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
-            <Link href={`/services#${s.id}`}><small>0{i + 1}</small><h3>{s.title}</h3><p>{s.summary}</p></Link>
-          </li>
-        ))}
-      </ul>
-      <figure className="svc-view" aria-hidden="true">
-        {services.map((s, i) => <img key={s.id} src={s.image} alt="" className={i === on ? "on" : ""} />)}
-        <figcaption>0{on + 1} / 0{services.length}</figcaption>
-      </figure>
-    </div>
   );
 }

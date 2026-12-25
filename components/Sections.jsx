@@ -1,53 +1,42 @@
 import Link from "next/link";
-import { experience, services, steps, faqs, education, project, skills, profile, statement, intro3, events, nav, work } from "../content/profile.js";
-import ContactForm from "./ContactForm.jsx";
+import { experience, strengths, faqs, education, project, skills, profile, statement, intro3, nav, work } from "../content/profile.js";
 import Figure from "./Figure.jsx";
-import { Pill, Statement, ServiceList } from "./Motion.jsx";
+import Slides from "./Slides.jsx";
+import { Pill, Statement } from "./Motion.jsx";
 
-const isStock = (src) => !src.includes("/me-") && !src.includes("/sanctum-");
+const isStock = (src) => !src.includes("/me-") && !src.includes("/sanctum-") && !src.includes("/spiti-") && !src.includes("/flow-") && !src.includes("/yoga-") && !src.includes("/rolling-") && !src.includes("/lolla-") && !src.includes("/ole-") && !src.includes("/mello-") && !src.includes("/swara-") && !src.includes("/imagica-");
 
 export function Hero() {
   return (
     <section className="hero">
       <div className="hero-stage">
-        <Link href="/" className="hero-logo"><img src="/images/face.jpg" alt="" />{profile.first}</Link>
         <div className="hero-name">
-          <span className="tag open" aria-hidden="true">&lt;h1&gt;</span>
           <h1 aria-label={`${profile.name}, ${profile.role}`}>
             {[...profile.first].map((c, i) => <span key={i} style={{ "--i": i }} aria-hidden="true">{c}</span>)}
           </h1>
-          <span className="tag close" aria-hidden="true">&lt;/h1&gt;</span>
         </div>
         <Figure />
         <div className="hero-foot">
-          <p className="eyebrow">Event operations &amp; production</p>
+          <p className="eyebrow">Operations &amp; coordination</p>
           <p className="hero-actions">
             <Pill href="/work" className="white">View my work</Pill>
-            <Link href="/contact" className="underline">Get in touch</Link>
           </p>
-          <div className="faces">
-            <ul aria-hidden="true">
-              {["face", "face-2", "face-3", "face-4"].map((f) => <li key={f}><img src={`/images/${f}.jpg`} alt="" /></li>)}
-              <li>+3</li>
-            </ul>
-            <p>On the floor at {events.length} events<br />and counting</p>
-          </div>
         </div>
       </div>
       <aside className="hero-panel">
         <nav aria-label="Main">{nav.map(([l, h]) => <Link key={h} href={h}>{l}</Link>)}</nav>
         <div>
-          <p className="hello">Hi, I&apos;m <b>{profile.first}</b>. I run <b>live, on-ground</b> event operations for festivals, brands and colleges.</p>
-          <ul className="ticks"><li>Vendors and logistics</li><li>Sound and lighting</li><li>Calm on show day</li></ul>
+          <p className="hello">Hi, I&apos;m <b>{profile.first}</b>. A commerce graduate with <b>hands-on</b> experience in operations, coordination and team leadership.</p>
+          <ul className="ticks"><li>Operations</li><li>Team leadership</li><li>Vendors and logistics</li></ul>
         </div>
         <div>
           <p className="label">Résumé</p>
           <div className="cv">
             <h3>{profile.name}</h3>
-            <p>Event operations · B.Com, Wilson College</p>
+            <p>Operations · B.Com, Wilson College</p>
             <Pill href={profile.resume} download className="dark wide-pill">Download CV</Pill>
           </div>
-          <p className="label"><Link href="/resume">View in browser</Link></p>
+          <p className="label"><a href={profile.resume} target="_blank" rel="noopener">View in browser</a></p>
           <p className="label avail"><b>{profile.availability}</b><span>{profile.availabilityNote}</span></p>
         </div>
       </aside>
@@ -59,7 +48,7 @@ export function Intro() {
   return (
     <section className="wrap intro">
       <Statement lines={statement} />
-      <ul className="chips">{events.map((e) => <li key={e}>{e}</li>)}</ul>
+      <ul className="chips">{skills.map((k) => <li key={k}>{k}</li>)}</ul>
       <div className="three">
         {intro3.map((c) => <div key={c.title}><h3>{c.title}</h3><p>{c.text}</p></div>)}
       </div>
@@ -97,7 +86,7 @@ export function Work() {
                 <Pill href={`/work/${w.slug}`} className="dark">View projects</Pill>
               </div>
             </div>
-            {w.logo ? <figure className="logo-tile"><img src={w.logo} alt={`${w.title} logo`} /></figure> : <Photo src={w.image} />}
+            {w.logo ? <figure className="logo-tile"><img src={w.logo} alt={`${w.title} logo`} /></figure> : w.collage ? <figure className="collage">{w.collage.map((src) => <span key={src}><img src={src} alt="" loading="lazy" /></span>)}</figure> : <Photo src={w.image} />}
           </article>
         ))}
       </div>
@@ -118,7 +107,9 @@ export function Projects({ item }) {
       <ol className="projects">
         {item.projects.map((p, i) => (
           <li key={p.name} className={p.feature ? "feature" : ""}>
-            {p.video ? (
+            {p.gallery ? (
+              <Slides label={p.name} items={[{ src: p.image, alt: p.alt }, ...p.gallery]} />
+            ) : p.video ? (
               <figure className="video">
                 <video src={p.video} poster={p.image} autoPlay muted loop playsInline aria-label={p.alt} />
               </figure>
@@ -135,48 +126,32 @@ export function Projects({ item }) {
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-export function Services({ detailed }) {
-  return (
-    <section className="wrap" id="services">
-      <header className="head">
-        <h2>Five things I do well</h2>
-        <div><p>One person from the first call to pack down.</p>{!detailed && <Link className="underline" href="/services">All services</Link>}</div>
-      </header>
-      {!detailed ? <ServiceList services={services} /> : (
-        <div className="stack">
-          {services.map((s, i) => (
-            <article key={s.id} id={s.id} style={{ "--i": i }}>
-              <div className="card-text">
-                <p className="card-top"><span>0{i + 1} / 0{services.length}</span></p>
-                <div><h3>{s.title}</h3><p>{s.summary}</p><ul className="points">{s.items.map((t) => <li key={t}>{t}</li>)}</ul></div>
-                <div className="card-foot"><Pill href="/contact" className="dark">Ask about this</Pill></div>
-              </div>
-              <figure><img src={s.image} alt="" loading="lazy" />{isStock(s.image) && <figcaption>Placeholder photo</figcaption>}</figure>
-            </article>
-          ))}
+      {item.more && (
+        <div className="more-events">
+          <h3>More events</h3>
+          <ul className="chips">{item.more.map((e) => <li key={e}>{e}</li>)}</ul>
         </div>
       )}
     </section>
   );
 }
 
-export function Process() {
+export function Strengths() {
   return (
-    <section className="wrap">
-      <header className="head"><h2>First call to pack down</h2><div><p>How a typical event runs with me on it.</p></div></header>
-      <ol className="bento">
-        {steps.map((s, i) => (
-          <li key={s.n} className={s.image ? "pic" : i === 1 ? "night" : "plain"}>
-            {s.image && <img src={s.image} alt="" loading="lazy" />}
-            <p className="card-top"><span>{s.n}</span><span>{s.when}</span></p>
-            <div><h3>{s.title}</h3><p>{s.text}</p></div>
+    <section className="wrap" id="strengths">
+      <header className="head">
+        <h2>Some things I do well</h2>
+        <div><p>A commerce background (B.Com, CGPA 8.01), backed by hands-on work.</p></div>
+      </header>
+      <ul className="strengths">
+        {strengths.map((s) => (
+          <li key={s.id}>
+            <h3>{s.title}</h3>
+            <p>{s.summary}</p>
+            <ul className="points">{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }
@@ -184,10 +159,10 @@ export function Process() {
 export function About() {
   return (
     <section className="wrap about" id="about">
-      <img src="/images/me-crew.jpg" alt="Vedant in a crew lanyard and earpiece, holding a radio beside a boxing ring" loading="lazy" />
+      <img src="/images/me-crew.jpg" alt="Vedant wearing a lanyard and earpiece, holding a radio" loading="lazy" />
       <div>
-        <Statement lines={[`I'm ${profile.first}.`, "I care about the part of a show the audience never sees."]} />
-        <p>I am a commerce graduate from Wilson College who learned event work on the floor. Vendors confirmed, stock counted, crew briefed, and a calm answer when something breaks.</p>
+        <Statement lines={[`I'm ${profile.first}.`, "I keep plans, people and suppliers moving."]} />
+        <p>I am a commerce graduate from Wilson College who learned operations on the job: vendors confirmed, stock counted, teams briefed, and a calm answer when something breaks.</p>
       </div>
     </section>
   );
@@ -205,10 +180,10 @@ export function Resume() {
       <div className="resume">
         <div className="resume-card">
           <p className="mono">{profile.name}</p>
-          <h3>Live event operations and production, from setup to pack down.</h3>
+          <h3>Operations and coordination, from first plan to final check.</h3>
           <p className="hero-actions">
             <Pill href={profile.resume} download className="orange">Download CV</Pill>
-            <Link href="/resume" className="underline">View in browser</Link>
+            <a href={profile.resume} target="_blank" rel="noopener" className="underline">View in browser</a>
           </p>
           <p className="mono">PDF · 1 page · {profile.location}</p>
         </div>
@@ -229,8 +204,8 @@ export function Faq() {
       <div>
         <h2>Questions, answered</h2>
         <div className="mini">
-          <img src="/images/face.jpg" alt="" />
-          <p>Still deciding? Send me the date and venue and I will tell you what I can cover.<Link href="/contact" className="underline">Write to me</Link></p>
+          <img src="/images/face-wine.jpg" alt="" />
+          <p>Still deciding? Send me the role and location and I will get back to you.<a href={`mailto:${profile.email}`} className="underline">Write to me</a></p>
         </div>
       </div>
       <div>
@@ -244,13 +219,13 @@ export function Cta() {
   return (
     <section className="wrap cta">
       <div className="cta-text">
-        <h2>Your next event starts with <b>one short message.</b></h2>
+        <h2>Hiring for operations? Start with <b>one short message.</b></h2>
         <div>
           <Pill href="/contact" className="orange">Write to me</Pill>
           <p className="mono"><span className="dot">{profile.availability}</span><br />{profile.email}</p>
         </div>
       </div>
-      <div className="cta-art"><img src="/images/figure.webp" alt="Illustration of Vedant on an orange backdrop" loading="lazy" /></div>
+      <div className="cta-art"><img src="/images/figure.webp" alt="Illustration of Vedant on a burgundy backdrop" loading="lazy" /></div>
     </section>
   );
 }
@@ -259,11 +234,25 @@ export function Contact() {
   return (
     <section className="wrap" id="contact">
       <header className="head">
-        <h2>Tell me about the event</h2>
-        <div><p><a href={`mailto:${profile.email}`}>{profile.email}</a><br /><a href={profile.phoneHref}>{profile.phone}</a><br /><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href={profile.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></p></div>
+        <h2>Tell me about the role</h2>
+        <div><p>Email, call or connect. Whichever is easiest for you.</p></div>
       </header>
       <div className="contact">
-        <ContactForm />
+        <ul className="reach">
+          {[
+            ["Email", profile.email, `mailto:${profile.email}`],
+            ["Mobile", profile.phone, profile.phoneHref],
+            ["LinkedIn", "Vedant Patil", profile.linkedin],
+            ["Instagram", "@vedantt_268", profile.instagram],
+            ["Résumé", "Download PDF", profile.resume],
+          ].map(([label, value, href]) => (
+            <li key={label}>
+              <a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...(href === profile.resume ? { download: true } : {})}>
+                <span className="mono">{label}</span><b>{value}</b>
+              </a>
+            </li>
+          ))}
+        </ul>
         <img src="/images/me-mirror.jpg" alt="Vedant taking a mirror photo in a navy shirt" loading="lazy" />
       </div>
     </section>

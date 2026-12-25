@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Big_Shoulders, Mona_Sans, Martian_Mono, Inter, Spline_Sans_Mono } from "next/font/google";
-import { profile, services, nav } from "../content/profile.js";
+import { profile, nav } from "../content/profile.js";
 import { Header, Arrow } from "../components/Motion.jsx";
 import "./globals.css";
 
@@ -12,8 +12,8 @@ const mono = Spline_Sans_Mono({ subsets: ["latin"], variable: "--mono" });
 
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-  title: { default: "Vedant Patil · Event operations, Mumbai", template: "%s · Vedant Patil" },
-  description: "Vedant Patil works in live event operations and production in Mumbai: setup, vendors, technical, merchandise and cashless desks.",
+  title: { default: "Vedant Patil · Operations & coordination, Mumbai", template: "%s · Vedant Patil" },
+  description: "Vedant Patil is a commerce graduate in Mumbai with hands-on experience in operations, vendor coordination, logistics and team leadership.",
   openGraph: { images: ["/images/me-portrait.jpg"] },
 };
 
@@ -31,7 +31,6 @@ export default function RootLayout({ children }) {
               <p><span className="dot">{profile.availability}</span> <span className="dim">{profile.location}</span></p>
             </div>
             <ul><li className="mono">Site</li>{nav.map(([l, h]) => <li key={h}><Link href={h}>{l}</Link></li>)}</ul>
-            <ul><li className="mono">Services</li>{services.map((s) => <li key={s.id}><Link href={`/services#${s.id}`}>{s.title}</Link></li>)}</ul>
             <ul><li className="mono">Follow</li><li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href={profile.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href={profile.phoneHref}>Phone</a></li><li><a href={profile.resume} download>Résumé</a></li></ul>
           </div>
           <p className="foot-name" aria-hidden="true">{profile.first}</p>
