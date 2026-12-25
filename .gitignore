@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*
+.data
+.vercel
+
+.vercel
+.env*
+/*.mp4
