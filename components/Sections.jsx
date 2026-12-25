@@ -27,7 +27,7 @@ export function Hero() {
         <nav aria-label="Main">{nav.map(([l, h]) => <Link key={h} href={h}>{l}</Link>)}</nav>
         <div>
           <p className="hello">Hi, I&apos;m <b>{profile.first}</b>. A commerce graduate with <b>hands-on</b> experience in operations, coordination and team leadership.</p>
-          <ul className="ticks"><li>Operations</li><li>Team leadership</li><li>Vendors and logistics</li></ul>
+          <ul className="ticks"><li>Operations</li><li>Team leadership</li><li>Vendor &amp; coordination</li></ul>
         </div>
         <div>
           <p className="label">Résumé</p>
